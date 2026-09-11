@@ -7,7 +7,7 @@ E = 2.0e9; % Pa
 nu = 0.35;
 rho = 1250; % kg/m³
 
-ShapeFn=ShapeFunctionL8;
+ShapeFn=ShapeFunctionH8;
 frameElems=[1 2; 2 3; 3 4; 4 5; 5 6; 6 7; 7 8];
 nArms=size(frameElems,1);
 % 
