@@ -18,9 +18,10 @@ Developed on the `Vibrations` branch, which also carries the earlier `Buckling` 
 
 `Buckling/` was assembled from two places the work had been left in — five drivers under
 `examples/topologyOpt/tests/` and three arm-buckling files under
-`examples/topologyOpt/ManipulatorArm/`. The second path is why the plan recorded three
-modify/delete conflicts against `CAS_Arm`, which relocated its arm study elsewhere; folding them
-in here removes that collision.
+`examples/topologyOpt/ManipulatorArm/`. The second path is why the integration recorded
+modify/delete conflicts against `CAS_Arm`, which deleted it when relocating its own arm study.
+Folding them in here does not remove those conflicts — it makes their resolution obvious: keep
+this copy, because the other side deleted a file it had moved, not one it had abandoned.
 
 ## Library capability this study added
 
