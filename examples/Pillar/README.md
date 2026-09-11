@@ -1,5 +1,8 @@
 # Pillar Mesh Generator
 
+**Study:** semiconductor nano-pillar mesh generation, developed on the `Vibrations` branch.
+**Publication:** *TODO — paper and DOI.*
+
 This directory contains a mesh generator for a quarter axisymmetric pillar-on-ground structure, suitable for finite element analysis of semiconductor nano-pillars.
 
 ## Files
