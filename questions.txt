@@ -1,0 +1,34 @@
+I've written nothing yet. Your second rule is clear, but checking the code turned up three things that change how D10 has to be worded, and your first rule can be read two ways.
+
+What the code shows
+
+The elements already mostly follow your weighting rule; the assembler doesn't.
+
+FiniteElement.elementScale turns a missing weight into a vector of ones, and a scalar c into c·ones(nelems,1) (FiniteElement.m:201-212).
+FEAnalysis.globalMatrixAggregationWeighted replaces any scalar with ones (FEAnalysis.m:121-123), so solve(0.5) silently runs as solve(1).
+D10 should say "a scalar expands to itself times a vector of ones", which gives ones for 1.
+Frame elements ignore the weight completely. Frame2D and Frame3D accept varargin but never apply it, so a weighted solve on a frame model is quietly unweighted. With "every analysis is weighted" as the rule, the frames must either apply x to their stiffness or raise an error. I'd make them apply it; it's a one-line scale on the local stiffness.
+
+The callers want the displacements in two different shapes.
+
+Global column vector qfem: StressIntensityTopologyOptimization (5 places), ModelLinear, ModelLinearLoad. The 71 solveWeighted calls mostly ignore the return value and read the analysis.qfem property instead.
+Per-node matrix qnodal (nnodes × DOFs): the five develop examples. They pass q to fe.plotWired(mesh.nodes, q, …) or wrap it in toFEMVector(q).
+These five are not in the smoke tests, and they break with whichever shape we don't pick.
+
+What I need from you on the first rule
+
+A. What does "displacement vector" mean?
+
+qfem, the global column vector. This is what solve returns now; the five develop examples would switch to reading analysis.qnodal.
+qnodal, the per-node matrix. This is what develop's old solve returned; the design classes and ModelLinear* would switch to analysis.qfem.
+I recommend qfem: it's literally a vector, the optimisers are the performance-sensitive callers, and qnodal stays on the object either way.
+
+B. Does "FEM always returns its results" mean solve(x) should also compute element results (stresses) with the same weights, as develop's old solve did? The merged solve doesn't. It fits your rule, but it adds stress recovery to every iteration inside the optimisers. If you want it, I'd make it always-on and time one SIMP benchmark before and after, so we see what it costs.
+
+Once you answer A and B, I'll write D10 into integration-rules.md and implement it in its own commit:
+
+make x mandatory in solve, remove the unweighted branch, and fix the scalar expansion;
+apply the weight in the frame elements;
+add the five develop examples to TestExamplesSmoke;
+run the smoke tests and the parity benchmarks.
+Removing LinearElasticityWeighted and migrating its 68 callers then follows as the next Phase 6 step.
