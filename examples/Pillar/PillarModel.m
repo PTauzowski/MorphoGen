@@ -930,13 +930,23 @@ classdef PillarModel < ModelLinear
                 end
                 fprintf(myfile, "\n");
             end
-            % Winkler surface elements (material 2, 9 active nodes, zero-padded to nen=27)
-            nVol = size(obj.mesh.elems, 1);
+            % Winkler surface elements (material 2, 9 active nodes, zero-padded to nen=27).
+            % FEAP reads every element record as nen nodes: at most 13 on the first
+            % line and 16 per continuation line. With the 9 nodes on one line it took
+            % the next element's line as the continuation ("Missing elements exist").
+            nVol   = size(obj.mesh.elems, 1);
+            nenRec = 27;
             for k = 1:nWink
+                rec = [winkElems(k,:), zeros(1, nenRec - size(winkElems,2), 'like', winkElems)];
                 fprintf(myfile, "%d 0 2", nVol + k);
-                fprintf(myfile, " %d", winkElems(k,:));          % 9 face nodes
-                %fprintf(myfile, " 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"); % pad to 27
+                fprintf(myfile, " %d", rec(1:13));
                 fprintf(myfile, "\n");
+                for c = 14:16:nenRec                          % continuation records
+                    seg = rec(c:min(c+15, nenRec));
+                    fprintf(myfile, "%d", seg(1));
+                    fprintf(myfile, " %d", seg(2:end));
+                    fprintf(myfile, "\n");
+                end
             end
             fprintf(myfile, "\n");
 
