@@ -963,8 +963,10 @@ classdef PillarModel < ModelLinear
             fprintf(myfile, "\n1 1 0 0 0  -1 -1");
             fprintf(myfile, "\n %d 1 0 0 0  1  1\n", size(obj.mesh.nodes,1));
 
-            fprintf(myfile, "\ngap 0.01");
+            % GAP is read only as the first record inside the EBOUndary block
+            % (pedges.f); in front of it FEAP ignored it and used its default.
             fprintf(myfile, "\nEBOUndary ADD\n");
+            fprintf(myfile, "gap 0.01\n");
             fprintf(myfile, "1 0.0   1 0 0  1 1 ! plane x = 0  -> fix u_x\n");
             fprintf(myfile, "2 0.0   0 1 0  1 1 ! plane y = 0  -> fix u_y\n");
             fprintf(myfile, "1 %.3f   1 0 0  1 1 ! plane x = 0  -> fix u_x\n",obj.tile_size);
