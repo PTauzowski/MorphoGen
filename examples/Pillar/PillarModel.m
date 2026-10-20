@@ -990,8 +990,12 @@ classdef PillarModel < ModelLinear
             fprintf(myfile, "\n");
             fprintf(myfile, "mate,2\n");
             fprintf(myfile, "WINKler\n");
-            fprintf(myfile, "ELAStic 390.0d9\n");
-            fprintf(myfile, "QUAD 3 2\n");
+            % FEAP reads WINKler sub-records as two text fields, then the numbers
+            % (winkler.f: tinput(text,2,td,1)). 'ELAStic 390.0d9' put the value in
+            % the second text field: FEAP echoed "Foundation modulus (k) = 0.0".
+            % QUAD: winkler.f reads only the first number and uses 3 points anyway.
+            fprintf(myfile, "ELAStic,,390.0d9\n");
+            fprintf(myfile, "QUAD,,3,2\n");
             fprintf(myfile, "\n");
             fprintf(myfile, "end\n\n");
             fprintf(myfile, "TIE\n\n");
