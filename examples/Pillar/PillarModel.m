@@ -883,7 +883,16 @@ classdef PillarModel < ModelLinear
         % Eksport siatki i danych do pliku FEAP
         % (bez zmian względem Twojej wersji)
         %==================================================================
-        function FEAP_Export( obj, filename ) 
+        function FEAP_Export( obj, filename, batch )
+            % FEAP_Export(filename)        deck as before: PLOT windows, 'inte' at the end
+            % FEAP_Export(filename, true)  deck for unattended (batch) runs:
+            %   - SCREen,OFF in the first BATCh, before any PLOT (no X11 windows);
+            %   - DIREct,USER after 'opti' (FEAP's sparse solver; 'umfpack' is not
+            %     a FEAP option and silently falls back to the profile solver);
+            %   - STRE,NODE,1,<numnp> (FEAP reads 'stre,node,all' as node 1 only);
+            %   - no final 'inte' (it waits for keyboard input), so the deck ends
+            %     with 'stop'.
+            if nargin < 3 || isempty(batch), batch = false; end
             myfile = fopen(filename, "w");
             if myfile < 0
                 error('Nie można otworzyć pliku %s do zapisu.', filename);
@@ -1000,6 +1009,9 @@ classdef PillarModel < ModelLinear
             fprintf(myfile, "end\n\n");
             fprintf(myfile, "TIE\n\n");
             fprintf(myfile, "BATCh\n");
+            if batch
+                fprintf(myfile, "SCREen,OFF\n");
+            end
             fprintf(myfile, "PROP\n");
             fprintf(myfile, "DT,,1\n");
             fprintf(myfile, "END\n");
@@ -1024,7 +1036,11 @@ classdef PillarModel < ModelLinear
             fprintf(myfile, "plot,cont,4\n");
             fprintf(myfile, "end\n\n");
             fprintf(myfile, "batch\n");
-            fprintf(myfile, "opti\n\n");
+            if batch
+                fprintf(myfile, "opti\nDIREct,USER\n");
+            else
+                fprintf(myfile, "opti\n\n");
+            end
             fprintf(myfile, "LOOP,,1\n");
             fprintf(myfile, "TIME\n");
             fprintf(myfile, "LOOP,,99\n");
@@ -1040,10 +1056,16 @@ classdef PillarModel < ModelLinear
             fprintf(myfile, "save\n");
             fprintf(myfile, "disp,all\n");
             fprintf(myfile, "stre,all\n");
-            fprintf(myfile, "stre,node,all\n");
+            if batch
+                fprintf(myfile, "STRE,NODE,1,%d\n", size(obj.mesh.nodes,1));
+            else
+                fprintf(myfile, "stre,node,all\n");
+            end
             fprintf(myfile, "NEXT\n\n");
             fprintf(myfile, "end\n\n");
-            fprintf(myfile, "inte\n");
+            if ~batch
+                fprintf(myfile, "inte\n");
+            end
             fprintf(myfile, "stop\n");
 
             fclose(myfile);

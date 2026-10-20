@@ -169,5 +169,5 @@ model_width.plotLayerColors(fe2);
 %  EXPORT
 % ======================================================================
 
-model.FEAP_Export("Pillar23.i");
+model.FEAP_Export("Pillar23.i");          % FEAP_Export(file, true): batch deck (no PLOT windows, no inte)
 model_width.FEAP_Export("Pillar23w.i");
