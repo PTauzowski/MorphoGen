@@ -271,6 +271,10 @@ classdef (Abstract) FEAnalysis < handle
             
             if ( nargin == 2 )
                 x=varargin{1};
+                if isscalar(x)
+                    % Vibrations' callers pass one weight for every element
+                    x = x * ones(1, max(cellfun(@(e) max([e(:); 0]), ei)));
+                end
                 for k=1:numel(obj.felems)
                     obj.felems{k}.computeResults( obj.mesh.nodes, obj.qnodal,x(ei{k}));
                 end
