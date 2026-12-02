@@ -16,7 +16,7 @@ penal = 3;
 
 
 %finite element definition
-ShapeFn = ShapeFunctionL8;
+ShapeFn = ShapeFunctionH8;
 mesh = Mesh();
 mesh.addRobotArm(r,R,res,angle,angles,l,ShapeFn.localNodes);
 fe = SolidElasticElem( ShapeFn, mesh.elems );
