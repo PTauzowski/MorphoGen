@@ -171,8 +171,11 @@ classdef Mesh < handle
             % findElems(elems, selector)         develop form: search the given connectivity
             if isnumeric(a)
                 E = a; selector = b; allNodes = true;
+            elseif nargin < 3
+                E = obj.elems; selector = a; allNodes = true;
             else
-                E = obj.elems; selector = a; allNodes = nargin < 3 || b;
+                % Vibrations passes [] for "any node", as its `if allElemNodes` read it
+                E = obj.elems; selector = a; allNodes = ~isempty(b) && logical(b(1));
             end
             fnodes = obj.findNodes( selector )';
             found = ismember(E, fnodes);
@@ -699,8 +702,12 @@ classdef Mesh < handle
             x=nnodes(:,1);
             z=(mesh.nodes(:,3)/h).*(h-mesh.nodes(:,1)*t);
             mesh.nodes=[x mesh.nodes(:,2) z];
-            obj.mergeMesh(mesh);
-            obj.convex_hull_nodes=mesh.convex_hull_nodes;
+            el2 = obj.mergeMesh(mesh);
+            % merge welds and renumbers nodes, so carry the hull's node
+            % indices through the segment-to-mesh node map.
+            map = zeros(size(mesh.nodes,1),1);
+            map(mesh.elems(:)) = el2(:);
+            obj.convex_hull_nodes = map(mesh.convex_hull_nodes);
             elems = obj.elems(n0+1:end,:);
         end
 
