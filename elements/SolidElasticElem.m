@@ -489,6 +489,25 @@ classdef SolidElasticElem < FiniteElement
             %patch('Vertices', nodes, 'Faces', plotfaces,'FaceColor',col);
             %patch('Vertices', nodes, 'Faces', plotfaces,'FaceColor',col,"FaceAlpha",0.3);
         end
+        function plotSolid(obj,nodes,varargin)
+            % From main (SoftwareX examples): outer faces only, colour col
+            % (default light grey), black edges.
+            hold on, axis off;
+            daspect([1 1 1]);
+            if nargin == 2
+                col=[0.8 0.8 0.8];
+            else
+                col=varargin{1};
+            end
+            allfaces = reshape(obj.elems(:,obj.shapeFn.fcontours)',size(obj.shapeFn.fcontours,1),size(obj.shapeFn.fcontours,2)*size(obj.elems,1))';
+            [~,ifaces] = unique( sort(allfaces,2), 'rows' );
+            A=allfaces(ifaces,:);
+            delfaces=allfaces;
+            delfaces(ifaces,:)=[];
+            [~,ifaces,~]=setxor( sort(A,2), sort(delfaces,2), 'rows' );
+            plotfaces=A(ifaces,:);
+            patch('Vertices', nodes, 'Faces', plotfaces,'FaceColor',col,'EdgeColor','k');
+        end
         function plotSolidDeformed(obj,nodes,qnodal,scale,elem_inds,varargin)
           
 

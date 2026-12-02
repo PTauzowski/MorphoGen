@@ -1488,6 +1488,49 @@ classdef Mesh < handle
         end
     end
 
+    % ---- carried from main (SoftwareX release line, Phase 6) ----
+    methods
+        function elems = addRobotArm(obj,r1,R1,nr,angle,angles,l,lnodes)
+            % Chain of tubular links (inner r1, outer R1); link k has length
+            % l(k), tilts by angle about y and twists by angles(k) about z.
+            n0 = size(obj.elems,1);
+            mesh=Mesh();
+            x0=[0; 0; 0];
+            R=eye(3);
+            Rm=R;
+            nc=round((2*pi*(R1+r1)/2/((R1-r1)/nr)));
+            for k=1:size(l,2)
+                nz=round(l(k)/((R1-r1)/nr));
+                meshs=Mesh();
+                meshs.addRectMesh3D( r1, 0, 0, R1-r1, 2*pi, 1, nr, nc, nz, lnodes);
+                meshs.transformToCylindrical3D([0 0 0]);
+                nodes1 = x0'+[meshs.nodes(:,1) meshs.nodes(:,2) meshs.nodes(:,3)*0]*Rm';
+                x1=[0; 0; l(k)];
+                Ry = obj.rotate_y(pi*angle/180);
+                Rz = obj.rotate_z(pi*angles(k)/180);
+                R=R*Ry*Rz;
+                Rm1=Rm*Ry;
+                xn=x0+R*x1;
+                nodes2 = xn'+[meshs.nodes(:,1) meshs.nodes(:,2) meshs.nodes(:,3)*0]*Rm1';
+                meshs.nodes=(1-meshs.nodes(:,3)).*nodes1+(meshs.nodes(:,3)).*nodes2;
+                x0=xn;
+                Rm=Rm1;
+                mesh.mergeMesh(meshs);
+            end
+            obj.mergeMesh(mesh);
+            elems = obj.elems(n0+1:end,:);
+        end
+        function Rx = rotate_x(obj,theta_x)
+            Rx = [1, 0, 0; 0, cos(theta_x), -sin(theta_x); 0, sin(theta_x), cos(theta_x)];
+        end
+        function Ry = rotate_y(obj,theta_y)
+            Ry = [cos(theta_y), 0, sin(theta_y); 0, 1, 0; -sin(theta_y), 0, cos(theta_y)];
+        end
+        function Rz = rotate_z(obj,theta_z)
+            Rz = [cos(theta_z), -sin(theta_z), 0; sin(theta_z), cos(theta_z), 0; 0, 0, 1];
+        end
+    end
+
     methods(Static)
         function E = renumberAndDrop(E, numbers)
             % Apply an old->new node map (0 = deleted) and drop rows that lost a node.

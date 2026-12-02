@@ -2,6 +2,10 @@ classdef (Abstract) StressIntensityTopologyOptimization < TopologyOptimization
     
     properties
         maxstress, ais, elem_list, maxais, penal, xr, xfat, pnormfat, allx;
+        % Linear cut-threshold end points from main (set by
+        % CantileverVarCutThreshold). Unused, as on main, where the formula
+        % reading them is commented out; removeStressed sets the schedule.
+        ct1, ct2;
         useWoodburyReanalysis logical = false;
         woodburyEigTol = 1.0e-10;
         woodburyRankMax = 300;
