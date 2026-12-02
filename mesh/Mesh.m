@@ -295,7 +295,7 @@ classdef Mesh < handle
                     end
                 end
             end
-            obj.merge(newNodes, newElems);
+            newElems = obj.merge(newNodes, newElems);
         end
 
         function [newElems, zElems] = addRectMeshZlayer3D( obj, x1, y1, z1, dx, dy, dz, nx, ny, nz, zLayers, lnodes )
@@ -612,12 +612,12 @@ classdef Mesh < handle
             
                 for k = 1:L
                     % main layer k
-                    obj = obj.addQuarterCylinder( x0 + [0 0 zoff], R, h_eff(k), [nrXY nrZ(k)], pattern );
+                    obj.addQuarterCylinder( x0 + [0 0 zoff], R, h_eff(k), [nrXY nrZ(k)], pattern );
                     zoff = zoff + h_eff(k);
             
                     % interface between k and k+1
                     if add_interface && (k < L)
-                        obj = obj.addQuarterCylinder( x0 + [0 0 zoff], R, i_th, [nrXY 1], pattern );
+                        obj.addQuarterCylinder( x0 + [0 0 zoff], R, i_th, [nrXY 1], pattern );
                         zoff = zoff + i_th;
                     end
                 end
@@ -635,7 +635,7 @@ classdef Mesh < handle
             n0 = size(obj.elems,1);
                 zoff = 0;
                 for k = 1:numel(h)
-                    obj = obj.addQuarterCylinder( x0 + [0 0 zoff], R, h(k), [nrXY nrZ(k)], pattern );
+                    obj.addQuarterCylinder( x0 + [0 0 zoff], R, h(k), [nrXY nrZ(k)], pattern );
                     zoff = zoff + h(k);
                 end
                 %obj.merge(mesh1.nodes, mesh1.elems);
