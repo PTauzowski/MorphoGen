@@ -64,3 +64,15 @@ paper/
 
 # IDE files
 .idea/
+
+# Article material lives outside this repository (D4)
+/ai/
+*.tex
+*.bib
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
