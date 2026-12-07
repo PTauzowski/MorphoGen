@@ -132,6 +132,19 @@ classdef TestMultiGroupAssembly < matlab.unittest.TestCase
                 'one element family: the union is that family''s DOF names');
         end
 
+        function optimiserSeesEveryGroup(testCase)
+            % Splitting a uniform model into two groups changes no physics, so
+            % the filter and the stress intensities must match the one-group model.
+            single = PlaneStressElem(ShapeFunctionQ4, [testCase.fe1.elems; testCase.fe2.elems]);
+            single.props.h = 1;
+            single.setMaterial(testCase.fe1.mat);
+            one = testCase.loadedOptimiser({ single });
+            two = testCase.loadedOptimiser(testCase.groupCell("row"));
+            testCase.verifyEqual(full(two.weights), full(one.weights), 'AbsTol', 1e-12);
+            testCase.verifyEqual(two.computeAverageIntensities(), ...
+                one.computeAverageIntensities(), 'RelTol', 1e-8);
+        end
+
     end
 
     methods (Access = private)
@@ -142,6 +155,13 @@ classdef TestMultiGroupAssembly < matlab.unittest.TestCase
 
         function analysis = buildWeightedAnalysis(testCase, orientation)
             analysis = LinearElasticityWeighted(testCase.groupCell(orientation), testCase.mesh, false);
+        end
+
+        function topOpt = loadedOptimiser(testCase, groups)
+            analysis = LinearElasticity(groups, testCase.mesh);
+            analysis.fixNodes(Selector(@(p) abs(p(:,1)) < 1e-6), ["ux" "uy"]);
+            analysis.loadClosestNode([testCase.NX testCase.NY/2], ["ux" "uy"], [0 -1]);
+            topOpt = StressIntensityTopologyOptimizationVol(1.5, analysis, 0.005, 3, 0.5, false);
         end
 
         function groups = groupCell(testCase, orientation)

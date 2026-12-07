@@ -128,7 +128,7 @@ classdef TopologyOptimization < handle
             centroids = zeros( tne, size( problem.mesh.nodes, 2 ) );
             obj.neighbours = cell( tne, 1 );
             k=1;
-            for i=1:size( problem.felems, 2)
+            for i=1:numel( problem.felems )
                 for j=1:size( problem.felems{i}.elems, 1)
                     centroids(k, :) = mean( problem.mesh.nodes( problem.felems{i}.elems(j, :), :));
                     k=k+1;
@@ -177,7 +177,7 @@ classdef TopologyOptimization < handle
                 %view(135, 25);
                 %plotMeshTopology( nodes, multiObjectList( faces, elemClass.paths ), nres(:,elemClass.iHM), [ elemClass.rnames{elemClass.iHM} ',  volume '  num2str(V/V0*100,3) '%'], 1  );
                 
-                for i=1:size( obj.FEAnalysis.felems, 2)
+                for i=1:numel( obj.FEAnalysis.felems )
                     ip = ismember(elem_inds{i},obj.const_elems);
                     active_el = elem_inds{i};
                     active_el(ip) = [];
@@ -192,7 +192,7 @@ classdef TopologyOptimization < handle
                     
                 end
             else
-                for i=1:size( obj.FEAnalysis.felems, 2)
+                for i=1:numel( obj.FEAnalysis.felems )
                     faces = x(elem_inds{i})>0.5;
                     %faces = 1:length(elem_inds{i});
                     %patch('Vertices', problem.nodes, 'Faces', problem.felems{i}.elems(faces,problem.felems{i}.shapeFn.contour),'FaceColor','none','EdgeColor','k');

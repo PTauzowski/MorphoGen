@@ -137,7 +137,7 @@ classdef StressIntensityMultiTopologyOptimization < StressIntensityTopologyOptim
             analysis.computeElementResults(xPenal);
 
             sais_k = zeros(nElems, 1);
-            for i = 1:size(analysis.felems, 2)
+            for i = 1:numel(analysis.felems)
                 hmIndex = find(analysis.felems{i}.results.names == "sHM");
                 for j = 1:size(analysis.felems{i}.elems, 1)
                     sais_k(elem_inds{i}(j)) = mean( ...

@@ -100,7 +100,7 @@ classdef (Abstract) StressIntensityTopologyOptimization < TopologyOptimization
             for k=1:n_rhsv
                 obj.FEAnalysis.qnodal = obj.FEAnalysis.fromFEMVector(qfem(:,k));
                 obj.FEAnalysis.computeElementResults(obj.x.^obj.penal);
-                for i=1:size(obj.FEAnalysis.felems,2)
+                for i=1:numel(obj.FEAnalysis.felems)
                    hmIndex=find(obj.FEAnalysis.felems{i}.results.names == "sHM");
                    for j=1:size(obj.FEAnalysis.felems{i}.elems,1)
                         %ais(obj.elem_inds{i}(j)) = mean( obj.linearElasticProblem.felems{i}.results.GPvalues(hmIndex,j,:) );
@@ -391,7 +391,7 @@ classdef (Abstract) StressIntensityTopologyOptimization < TopologyOptimization
             if ~exist('lowRankFromElementUpdates_vecKe_array', 'file')
                 return;
             end
-            if size(obj.FEAnalysis.felems, 2) ~= 1
+            if numel(obj.FEAnalysis.felems) ~= 1
                 return;
             end
             if numel(obj.elem_inds) ~= 1
