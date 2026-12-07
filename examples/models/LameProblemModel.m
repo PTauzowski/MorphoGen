@@ -15,7 +15,7 @@ classdef LameProblemModel < ModelLinear
             material.setElasticIzo(E, nu);
             obj.fe.setMaterial( material );
 
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
             circleSelectorInt = Selector( @(x)( abs(((x(:,1) - x0).^2 + (x(:,2) - y0).^2 ) - (r1)^2 )) < 0.001 );
             obj.circleSelectorOut = Selector( @(x)( abs(((x(:,1) - x0).^2 + (x(:,2) - y0).^2 ) - (r2)^2 )) < 0.001 );
             obj.analysis.elementLoadLineIntegral( "local", obj.circleSelectorOut,  ["ux" "uy"], @(x)( x*0 + P ));

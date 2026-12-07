@@ -22,7 +22,7 @@ fe.setMaterial( material );
 fe.props.h=1;
 P=0.001;
 
-analysisLinear = LinearElasticityWeighted( fe, mesh, true );
+analysisLinear = LinearElasticity( fe, mesh, true );
 analysisSecondOrder = SecondOrderElasticityWeighted(fe, mesh, 0, false);
 
 fixedEdgeSelector = Selector( @(x)( abs(x(:,1)) < 0.001 ) );

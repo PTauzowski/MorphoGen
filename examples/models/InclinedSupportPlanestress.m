@@ -18,7 +18,7 @@ classdef InclinedSupportPlanestress < ModelLinear
             material.setElasticIzoGrad();
             obj.fe.setMaterial( material );
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
             fixedEdgeSelector = Selector( @(x)( abs(x(:,1)) == 0 ) );
             inclinedSupportEdgeSelector = Selector( @(x)( abs(x(:,1)-(segmentLength+2*segmentShortening.*x(:,2)./segmentHeigh ) ) < 0.001 ) );
             obj.loadedEdgeSelector = Selector( @(x)( abs(x(:,2) - segmentHeigh/2) < 0.001 ) );

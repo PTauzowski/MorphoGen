@@ -29,7 +29,7 @@ material.setElasticIzoGrad();
 fe.setMaterial(material);
 
 %analysis definition
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 
 fixedEdgeSelector = Selector( @(x)( abs(x(:,3)) < 0.0001 ) );
 loadedEdgeSelector = Selector( @(x)( (abs( x(:,1) - aspect*l) < 1.0E-4) & ( abs(x(:,2)-l)<l/15 )  ) );

@@ -38,7 +38,7 @@ classdef Pylon2DModel < ModelLinearLoad
             material.setElasticIzoGrad();
             obj.fe.setMaterial(material)
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
             
             obj.xp=xp;
             xp2=[-xp(1) xp(2)];
@@ -73,7 +73,7 @@ classdef Pylon2DModel < ModelLinearLoad
          function pstress = computePenalizedHMstress(obj,E,nu,pressure,penalty)
             obj.analysis.clearCurrentLoad();
             obj.setupVariables(E,nu,pressure);
-            obj.analysis.solveWeighted(obj.x);
+            obj.analysis.solve(obj.x);
             obj.analysis.computeElementResults(obj.x);
             pstress=sum(obj.fe.results.nodal.all(:,14).*obj.fe.results.nodal.all(:,obj.result_number))^(1/penalty);
             %pstress=sum(obj.fe.results.nodal.all(:,obj.result_number))^(1/penalty);

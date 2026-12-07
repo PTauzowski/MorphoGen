@@ -34,7 +34,7 @@ classdef SIMP_MMA_TopologyOptimizationElasticComplianceBase < SIMP_MMA_TopologyO
             xDesign = x(:);
             xPenal = xDesign .^ obj.penal;
 
-            obj.qnodal = obj.FEAnalysis.fromFEMVector(obj.FEAnalysis.solveWeighted(xPenal));
+            obj.qnodal = obj.FEAnalysis.fromFEMVector(obj.FEAnalysis.solve(xPenal));
             obj.FEAnalysis.computeElementResults(xPenal);
 
             ind = 1;

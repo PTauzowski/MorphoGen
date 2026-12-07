@@ -94,7 +94,7 @@ function [S, dS] = evalStress(analysis, x, penal, pNorm, q, nC)
     nElems = analysis.getTotalElemsNumber();
     x      = x(:);
     xPenal = x .^ penal;
-    analysis.solveWeighted(xPenal);
+    analysis.solve(xPenal);
     analysis.computeElementResults(xPenal);
 
     sigma   = gpHuberMises(analysis, nElems);

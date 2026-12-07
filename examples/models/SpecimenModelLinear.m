@@ -40,7 +40,7 @@ classdef SpecimenModelLinear < ModelLinear
             qref = Fref / 4 / pi / r;
             qref2 = Fref / b;
             tolerance = 1.0E-6;
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
             fixedEdgeSelectorX = Selector( @(x)( abs(x(:,1) - 137/meter_factor) < tolerance ) );
             fixedEdgeSelectorY = Selector( @(x)( abs(x(:,2)) < tolerance) );
             loadedEdgeSelectorX = Selector( @(x)( abs(x(:,1)) < tolerance) );

@@ -24,7 +24,7 @@ function plotSegmentResultsStep6(fileName, scheme_title, topOpt, volFr)
     x = topOpt.x;
     x(:)=1;
     
-    qfem = topOpt.FEAnalyses(1).solveWeighted(x);
+    qfem = topOpt.FEAnalyses(1).solve(x);
     topOpt.FEAnalyses(1).computeElementResults();
     maxHM = max(topOpt.FEAnalyses(1).felems{1}.results.nodal.all(:,13));
     maxDisp = max(abs(qfem));

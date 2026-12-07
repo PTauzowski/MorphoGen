@@ -18,7 +18,7 @@ function [metrics, raw] = evaluateLinkedDensityMetrics(analyses, rhoFull, opts)
     xPenal = rhoFull .^ penal;
     parfor k = 1:nConfigs
         analysis = analyses{k};
-        analysis.solveWeighted(xPenal);
+        analysis.solve(xPenal);
         analysis.computeElementResults(xPenal);
 
         fe = analysis.felems{1};

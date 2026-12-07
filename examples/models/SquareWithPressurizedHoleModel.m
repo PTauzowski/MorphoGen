@@ -14,7 +14,7 @@ classdef SquareWithPressurizedHoleModel < ModelLinear
             obj.fe.setMaterial( material );
             obj.fe.plot(obj.mesh.nodes);
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh,  false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh,  false );
             obj.circleSelector = Selector( @(x)( abs(((x(:,1) - x0).^2 + (x(:,2) - y0).^2 ) - (a*hf)^2 )) < 0.01 );
             obj.analysis.elementLoadLineIntegral( "local", obj.circleSelector,  ["ux" "uy"], @(x)( x*0 + [ 0 -pressure ] ));
             obj.analysis.fixClosestNode( [ x0-a y0-a], ["ux" "uy"], [0 0] );

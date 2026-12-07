@@ -20,7 +20,7 @@ classdef ModelLinear < FEModel
         end
         
         function solveWeighted(obj)
-            obj.analysis.qfem=obj.analysis.solveWeighted(obj.x);
+            obj.analysis.qfem=obj.analysis.solve(obj.x);
             obj.analysis.initializeResults();
             obj.analysis.computeElementResults();
         end
@@ -40,14 +40,14 @@ classdef ModelLinear < FEModel
         function u = computeDisplacement(obj,E,nu,pressure)
             obj.analysis.clearCurrentLoad();
             obj.setupVariables(E,nu,pressure);
-            obj.analysis.solveWeighted(obj.x);
+            obj.analysis.solve(obj.x);
             u=obj.analysis.qnodal(obj.result_node,:);
         end
     
         function sHM = computeHMstress(obj,E,nu,pressure)
             obj.analysis.clearCurrentLoad();
             obj.setupVariables(E,nu,pressure);
-            obj.analysis.solveWeighted(obj.x);
+            obj.analysis.solve(obj.x);
             obj.analysis.computeElementResults(obj.x);
             sHM=obj.fe.results.nodal.all(obj.result_node,obj.result_number);
         end 
@@ -60,7 +60,7 @@ classdef ModelLinear < FEModel
         function pstress = computePenalizedHMstress(obj,E,nu,pressure,penalty)
             obj.analysis.clearCurrentLoad();
             obj.setupVariables(E,nu,pressure);
-            obj.analysis.solveWeighted(obj.x);
+            obj.analysis.solve(obj.x);
             obj.analysis.computeElementResults(obj.x);
             pstress=sum(obj.fe.results.nodal.all(:,18).*obj.fe.results.nodal.all(:,obj.result_number))^(1/penalty);
             %pstress=sum(obj.fe.results.nodal.all(:,obj.result_number))^(1/penalty);

@@ -120,7 +120,7 @@ fprintf('\n');
 fprintf('Step 5: Setting up analysis framework...\n');
 
 % Create analysis object
-analysis = LinearElasticityWeighted(fe, mesh, false);
+analysis = LinearElasticity(fe, mesh, false);
 
 % Define boundary conditions (example: fix bottom, load top)
 
@@ -180,7 +180,7 @@ fprintf('The mesh is ready for FEM analysis.\n');
 fprintf('To solve:\n');
 fprintf('  1. Refine material assignments using mesh.matID\n');
 fprintf('  2. Apply appropriate boundary conditions for your problem\n');
-fprintf('  3. Call analysis.solveWeighted() or similar\n');
+fprintf('  3. Call analysis.solve() or similar\n');
 fprintf('  4. Post-process results with analysis.plotMaps(), etc.\n');
 fprintf('\n');
 fprintf('Key mesh properties:\n');

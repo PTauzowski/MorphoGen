@@ -12,7 +12,7 @@ classdef ConstPlaneStressModel< ModelLinear
             material.setElasticIzo(E, nu);
             obj.fe.setMaterial( material );
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
             fixedEdgeSelector = Selector( @(x)( abs(x(:,1) ) ) < 0.001 );
             obj.loadedEdgeSelector = Selector( @(x)( abs(x(:,1) - 2*l ) < 0.001 ) );
    

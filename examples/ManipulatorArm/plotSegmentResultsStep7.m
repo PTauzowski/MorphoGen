@@ -20,7 +20,7 @@ function plotSegmentResultsStep7(fileName, scheme_title , topOpt, loadFactor, vo
     topOpt.setFrame(topOpt.findFrame(volFr)); 
     x = topOpt.x;
     
-    qfem = topOpt.FEAnalyses(1).solveWeighted(x);
+    qfem = topOpt.FEAnalyses(1).solve(x);
     topOpt.FEAnalyses(1).computeElementResults(x);
    
     topOpt.plotCurrentFrame(); 
@@ -44,7 +44,7 @@ function plotSegmentResultsStep7(fileName, scheme_title , topOpt, loadFactor, vo
     topOpt.setFrame(topOpt.findFrame(volFr)); 
     x = topOpt.x;
     
-    qfem = topOpt.FEAnalyses(1).solveWeighted(x);
+    qfem = topOpt.FEAnalyses(1).solve(x);
     topOpt.FEAnalyses(1).computeElementResults(x);
    
     model.fe.face_alpha=0.1;
@@ -71,7 +71,7 @@ function plotSegmentResultsStep7(fileName, scheme_title , topOpt, loadFactor, vo
         topOpt.setFrame(topOpt.findFrame(volFr)); 
         x = topOpt.x;
 
-        qfem = topOpt.FEAnalyses(k).solveWeighted(x);
+        qfem = topOpt.FEAnalyses(k).solve(x);
         topOpt.FEAnalyses(k).computeElementResults(x);
 
         %nodesInTop = false(size(topOpt.FEAnalyses(k).mesh.nodes,1),1);

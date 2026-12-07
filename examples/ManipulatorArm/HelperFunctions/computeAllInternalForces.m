@@ -3,7 +3,7 @@ function [vN, vTy, vTz, vMs, vMy, vMz, all_forces] = computeAllInternalForces(fr
     mesh.nodes=frameNodes(:,:,1);
     frameElem=Frame3D(frameElems,E,nu, R,r);
     nSamples = size( frameNodes, 3 );
-    analysis = LinearElasticityWeighted( frameElem, mesh, false );
+    analysis = LinearElasticity( frameElem, mesh, false );
     analysis.fixClosestNode([0 0 0], ["ux" "uy" "uz" "fix" "fiy" "fiz"], [0 0 0 0 0 0]);
     analysis.loadClosestNode(mesh.nodes(end,:), ["ux" "uy" "uz" "fix" "fiy" "fiz"], [0 0 -Pz 0 0 0] );
     nElems = size(frameElems, 1);
@@ -19,7 +19,7 @@ function [vN, vTy, vTz, vMs, vMy, vMz, all_forces] = computeAllInternalForces(fr
     for k=1:nSamples
             mesh.nodes=frameNodes(:,:,k);
             frameElem.betas=betas(k,:);
-            analysis.solveWeighted(x);
+            analysis.solve(x);
             [Fel, ~] = frameElem.computeResults(mesh.nodes,analysis.qnodal);
             for l=1:nElems
                 vN(k,1,l)  = Fel(1,l);

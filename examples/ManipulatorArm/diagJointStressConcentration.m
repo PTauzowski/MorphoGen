@@ -68,7 +68,7 @@ fprintf('  Total elements: %d\n\n', nElems);
 %% ---- Case 1: full material, worst-case beta ---------------------------
 fprintf('Case 1: full material, worst-case beta...\n');
 xFull = ones(nElems, 1);
-modelWorst.analysis.solveWeighted(xFull);
+modelWorst.analysis.solve(xFull);
 modelWorst.analysis.computeElementResults(xFull);
 
 hmAll_worst_full = squeeze(modelWorst.analysis.felems{1}.results.gp.all(13, :, :));
@@ -111,7 +111,7 @@ p0 = defaultCurveParamInitial(arm);
 actualVF = mean(xHelix);
 fprintf('  Actual VF = %.4f\n', actualVF);
 
-modelWorst.analysis.solveWeighted(xHelix);
+modelWorst.analysis.solve(xHelix);
 modelWorst.analysis.computeElementResults(xHelix);
 
 hmAll_worst_helix = squeeze(modelWorst.analysis.felems{1}.results.gp.all(13, :, :));
@@ -143,7 +143,7 @@ modelWorst.analysis.felems{1}.selectedElems = [];
 
 %% ---- Case 3: full material, nominal beta (reference) ------------------
 fprintf('\nCase 3: full material, nominal beta...\n');
-modelNominal.analysis.solveWeighted(xFull);
+modelNominal.analysis.solve(xFull);
 modelNominal.analysis.computeElementResults(xFull);
 
 hmAll_nominal = squeeze(modelNominal.analysis.felems{1}.results.gp.all(13, :, :));
@@ -172,7 +172,7 @@ savefig(fig3b, fullfile(resultRoot, 'case3_full_nominal_front.fig'));
 
 %% ---- Case 4: full material, worst-case beta, with fillet --------------
 fprintf('\nCase 4: full material, worst-case beta, filletR=%.4f m...\n', filletR);
-modelFilletWorst.analysis.solveWeighted(xFull);
+modelFilletWorst.analysis.solve(xFull);
 modelFilletWorst.analysis.computeElementResults(xFull);
 
 hmAll_fillet_full = squeeze(modelFilletWorst.analysis.felems{1}.results.gp.all(13, :, :));

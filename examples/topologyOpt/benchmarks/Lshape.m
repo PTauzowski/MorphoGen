@@ -22,7 +22,7 @@ fe.props.h=1;
 material.setElasticIzo(1, 0.3);
 fe.setMaterial( material );
 
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 fixedEdgeSelector = Selector( @(x)( abs(x(:,2) - 2*l) < 0.001 ) );
 loadedEdgeSelector = Selector( @(x)( (abs( x(:,1) - 2*l) < 1.0E-4) & ( abs(x(:,2)-0.4*l)<l/30 ) ) );
 

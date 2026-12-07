@@ -37,7 +37,7 @@ material.setElasticIzoGrad();
 fe.setMaterial(material);
 
 %problem = LinearElasticity( fe, mesh );
-problem = LinearElasticityWeighted( fe, mesh, false );
+problem = LinearElasticity( fe, mesh, false );
 fixedFaceSelector = Selector( @(x)( abs(x(:,3))<0.001 ) );
 fixedSymetrySelector = Selector( @(x)( abs(x(:,1) - width/2) < 0.001 ) );
 

@@ -14,7 +14,7 @@ classdef ColumnModel3D < ModelLinear
             material.setElasticIzo(E, nu);
             material.setMassIzoMatrix(rho);
             obj.fe.setMaterial( material );            
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, true ); 
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, true ); 
             %obj.analysis = SecondOrderElasticityWeighted( obj.fe, obj.mesh, false );
             %obj.analysis.loadClosestNode(xp, ["ux" "uy" "uz"], P );
             obj.analysis.elementLoadSurfaceIntegral( "global", loadedEdgeSelector,  ["ux" "uy" "uz"], @(x)( x*0 + P/b/h ));

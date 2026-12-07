@@ -15,7 +15,7 @@ classdef ConstStressSolidModel< ModelLinear
             material.setElasticIzoGrad();
             obj.fe.setMaterial(material)
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, true );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, true );
             fixedEdgeSelector = Selector( @(x)( abs(x(:,1) ) < 0.0001 ) );
             obj.loadedFaceSelector = Selector( @(x)( abs(x(:,1) - l) < 0.0001 ) );
             obj.analysis.elementLoadSurfaceIntegral( "global", obj.loadedFaceSelector, ["ux" "uy" "uz"], @(x)( x*0 + [-pressure 0 0] ));

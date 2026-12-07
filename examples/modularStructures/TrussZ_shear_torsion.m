@@ -37,7 +37,7 @@ material.setElasticIzoGrad();
 fe.setMaterial(material);
 
 %analysis definition
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 
 %load forces initialization
 N5=0;

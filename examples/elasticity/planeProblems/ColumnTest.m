@@ -40,7 +40,7 @@ for k=1:min(6,nEigenForms)
 end
 
 analysis = SecondOrderElasticityWeighted( model.fe, model.mesh, lambdas(nEigenForms), false );
-%analysis = LinearElasticityWeighted( model.fe, model.mesh, false );
+%analysis = LinearElasticity( model.fe, model.mesh, false );
 analysis.Pnodal=model.analysis.Pnodal;
 analysis.Pfem=model.analysis.Pfem;
 analysis.supports=model.analysis.supports;

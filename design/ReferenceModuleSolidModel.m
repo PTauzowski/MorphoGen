@@ -65,7 +65,7 @@ classdef ReferenceModuleSolidModel < handle
             obj.fe.props.h = 1;
             obj.fe.setMaterial(material);
 
-            obj.analysis = LinearElasticityWeighted(obj.fe, obj.mesh, false);
+            obj.analysis = LinearElasticity(obj.fe, obj.mesh, false);
 
             % flat base = findDownwardFacingNodes (outward normal ≈ -z)
             % inclined top = findUpwardFacingNodes (outward normal has +z component)

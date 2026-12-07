@@ -71,7 +71,7 @@ sfL4 = ShapeFunctionQ4; % type of shape function to be used (here: four node Lan
 fe = PlaneStressElem( sfL4, mesh.elems ); % create plane stress finite element object
 
 % ANALYSIS layer (creating linear elastic finite element analysis object with weighted matrix feature, weighted by element density)
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 analysis.fixNodes( fixedEdgeSelector, ["ux" "uy"] ); % fixing structure according to above defined node selector object
 analysis.loadClosestNode([aspect*h, h/2 ], ["ux" "uy"], [0 -1] ); % creating load vector with one node loaded at the middle of right edge
 

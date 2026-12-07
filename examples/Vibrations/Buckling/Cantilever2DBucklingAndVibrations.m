@@ -46,7 +46,7 @@ fe.setMaterial( material );
 %  [q, l] = eigs( Ke(:,:,1),Me(:,:,1), 8, 'smallestabs');
 
 % Creating linear elastic finite element analysis object with weighted matrix feature, weighted by element density.
-analysisLinear      = LinearElasticityWeighted( fe, mesh, false );
+analysisLinear      = LinearElasticity( fe, mesh, false );
 analysisSecondOrder = SecondOrderDynamicElasticityWeighted(fe, mesh, 0, false);
 
 % Creating node selector object to select fixed edge (left)

@@ -386,7 +386,7 @@ function [S, dS, maxStress] = computeStressAggregateAndGradient( ...
 
     x = x(:);
     xPenal = x .^ penal;
-    analysis.solveWeighted(xPenal, true);
+    analysis.solve(xPenal, true);
     analysis.computeElementResults(xPenal);
 
     % Mean-GP Huber-Mises stress of stored (penalized) stress

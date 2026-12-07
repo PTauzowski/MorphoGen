@@ -154,7 +154,7 @@ classdef SIMP_MMA_ReferenceModuleMultiLoadCompliance < SIMP_MMA_TopologyOptimiza
             end
 
             FEAnalysis.Pnodal = Pnodal;
-            qnodal = FEAnalysis.fromFEMVector(FEAnalysis.solveWeighted(xPhys));
+            qnodal = FEAnalysis.fromFEMVector(FEAnalysis.solve(xPhys));
             FEAnalysis.computeElementResults(xPhys);
 
             ind = 1;

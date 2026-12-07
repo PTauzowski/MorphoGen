@@ -16,7 +16,7 @@ classdef LShapeSolidModel < ModelLinearLoad
             material.setElasticIzoGrad();
             obj.fe.setMaterial(material)
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, true );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, true );
             
             obj.xp=xp;
             obj.analysis.loadClosestNode(obj.xp,["ux" "uy" "uz"], [1 0 0]);
@@ -42,7 +42,7 @@ classdef LShapeSolidModel < ModelLinearLoad
          function pstress = computePenalizedHMstress(obj,E,nu,pressure,penalty)
             obj.analysis.clearCurrentLoad();
             obj.setupVariables(E,nu,pressure);
-            obj.analysis.solveWeighted(obj.x);
+            obj.analysis.solve(obj.x);
             obj.analysis.computeElementResults(obj.x);
             pstress=sum(obj.fe.results.nodal.all(:,14).*obj.fe.results.nodal.all(:,obj.result_number))^(1/penalty);
             %pstress=sum(obj.fe.results.nodal.all(:,obj.result_number))^(1/penalty);

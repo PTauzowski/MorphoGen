@@ -56,7 +56,7 @@ classdef TaskFactory
         end
 
         function analysis = createAnalysis(obj, fe, mesh)
-            analysis = LinearElasticityWeighted(fe, mesh, false);
+            analysis = LinearElasticity(fe, mesh, false);
             % ... configure supports etc ...
         end
 

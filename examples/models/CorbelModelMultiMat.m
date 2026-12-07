@@ -41,7 +41,7 @@ classdef CorbelModelMultiMat < FEModel
             obj.fe{1}.setMaterial( obj.mat1 );   
             obj.fe{2}.setMaterial( obj.mat2 ); 
             obj.fe{3}.setMaterial( obj.mat3 ); 
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, true );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, true );
             obj.analysis.loadClosestNode([b+fl hb+hc],["ux" "uy"], [0 1]);
             obj.analysis.loadClosestNode([b+lc h/2],["ux" "uy"], [1 0]);
             obj.analysis.fixNodes( fixedEdgeSelector1, ["ux" "uy"] ); 
@@ -81,7 +81,7 @@ classdef CorbelModelMultiMat < FEModel
          end
 
           function solveWeighted(obj)
-            obj.analysis.qfem=obj.analysis.solveWeighted(obj.x);
+            obj.analysis.qfem=obj.analysis.solve(obj.x);
             obj.analysis.initializeResults();
             obj.analysis.computeElementResults();
           end
@@ -102,7 +102,7 @@ classdef CorbelModelMultiMat < FEModel
 
                 obj.analysis.loadClosestNode([obj.b+obj.fl obj.hb+obj.hc],["ux" "uy"], [0 P1]);
                 obj.analysis.loadClosestNode([obj.b+obj.lc obj.h/2],["ux" "uy"], [P2 0]);
-                obj.analysis.solveWeighted(obj.x);
+                obj.analysis.solve(obj.x);
                 obj.analysis.computeElementResults(obj.x);
                 sp(k)=sum(obj.fe{1}.results.nodal.all(:,18).*obj.fe{1}.results.nodal.all(:,obj.result_number))^(1/penalty);
             end
@@ -126,7 +126,7 @@ classdef CorbelModelMultiMat < FEModel
                     obj.analysis.loadClosestNode([obj.b+obj.fl obj.hb+obj.hc],["ux" "uy"], [0 P1]);
                     obj.analysis.loadClosestNode([obj.b+obj.lc obj.h/2],["ux" "uy"], [P2 0]);
 
-                    u_fem = obj.analysis.solveWeighted(obj.x);
+                    u_fem = obj.analysis.solve(obj.x);
                     unodal=obj.analysis.fromFEMVector(u_fem);
                     sp(k)=unodal(obj.result_node,2);
                 end

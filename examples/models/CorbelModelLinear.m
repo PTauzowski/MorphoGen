@@ -33,7 +33,7 @@ classdef CorbelModelLinear < ModelLinearLoad
             material = PlaneStressMaterial('mat1');
             material.setElasticIzo(E, nu);
             obj.fe.setMaterial( material );            
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, true );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, true );
             obj.analysis.loadClosestNode([b+fl hb+hc],["ux" "uy"], [0 1]);
             obj.analysis.createNextRightHandSideVector();
             obj.analysis.loadClosestNode([b+lc h/2],["ux" "uy"], [1 0]);

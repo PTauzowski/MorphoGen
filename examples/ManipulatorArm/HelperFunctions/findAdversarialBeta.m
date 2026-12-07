@@ -155,7 +155,7 @@ end
 
 % -------------------------------------------------------------------------
 function analysis = buildSingleBetaAnalysis(betaVec, arm)
-% Build a LinearElasticityWeighted for a single beta configuration.
+% Build a LinearElasticity for a single beta configuration.
 % Mirrors the model construction in testCurveParamSegmentOptimization.
 
     model = ManipulatorModel3D(arm.E, arm.nu, arm.h_seg, arm.R, arm.r, ...

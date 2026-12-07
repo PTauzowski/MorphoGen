@@ -37,10 +37,10 @@ kGA0 = kappa*G*A0;
 %   load:     corresponding load values
 function q2 = solveCantilever(fElem, nodes, dofNames, loadVals)
     m = Mesh();  m.nodes = nodes;  m.elems = fElem.elems;
-    fa = LinearElasticityWeighted(fElem, m, false);
+    fa = LinearElasticity(fElem, m, false);
     fa.fixClosestNode(nodes(1,:), ["ux","uy","uz","fix","fiy","fiz"], zeros(1,6));
     fa.loadClosestNode(nodes(end,:), dofNames, loadVals);
-    fa.solveWeighted(ones(size(fElem.elems,1), 1));
+    fa.solve(ones(size(fElem.elems,1), 1));
     q2 = fa.qnodal(2, :);   % [ux uy uz fix fiy fiz] at tip
 end
 

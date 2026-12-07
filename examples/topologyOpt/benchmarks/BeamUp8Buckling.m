@@ -24,7 +24,7 @@ fe.props.h=1;
 P=0.00025;
 
 % Creating linear elastic finite element analysis object with weighted matrix feature, weighted by element density.
-analysisLinear = LinearElasticityWeighted( fe, mesh, false );
+analysisLinear = LinearElasticity( fe, mesh, false );
 
 
 fixedEdgeSelector = Selector( @(x)( abs(x(:,1)) < 0.001 ) );

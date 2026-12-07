@@ -15,7 +15,7 @@ classdef PressurizedSquareWithHoleModel < ModelLinear
             obj.fe.setMaterial( material );
             obj.fe.plot(obj.mesh.nodes);
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
             
             obj.loadedEdge1 = Selector( @(x)( abs(x(:,1) -(x0 - a) ) < 0.001 ) );
             obj.loadedEdge2 = Selector( @(x)( abs(x(:,1) -(x0 + a) ) < 0.001) );

@@ -12,7 +12,7 @@ classdef CantileverModelLinear < ModelLinearLoad
             material = PlaneStressMaterial('mat1');
             material.setElasticIzo(E, nu);
             obj.fe.setMaterial( material );            
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, true );           
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, true );           
             obj.analysis.loadClosestNode(xp,["ux" "uy"], [1 0]);
             obj.analysis.createNextRightHandSideVector();
             obj.analysis.loadClosestNode(xp,["ux" "uy"], [0 1]);

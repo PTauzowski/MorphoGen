@@ -49,7 +49,7 @@ function [maxHM_solid, maxDisp_solid, maxHM_top, maxDisp_top] =plotSegmentResult
     light('Position', [-1 -2 5], 'Style', 'local');
     light('Position', [1 1 5], 'Style', 'infinite');
 
-    qfem_solid = model.analysis.solveWeighted(xOnes);
+    qfem_solid = model.analysis.solve(xOnes);
     model.analysis.computeElementResults(xOnes);
     maxHM_solid = max(model.fe.results.gp.all(:,13));
     maxDisp_solid = max(abs(qfem_solid));
@@ -99,7 +99,7 @@ function [maxHM_solid, maxDisp_solid, maxHM_top, maxDisp_top] =plotSegmentResult
     light('Position', [1 1 5], 'Style', 'infinite');
     
     
-    qfem_top = model.analysis.solveWeighted(xoptFull);
+    qfem_top = model.analysis.solve(xoptFull);
     model.analysis.computeElementResults(xoptFull);
     maxHM_top = max(max(model.fe.results.gp.all(13,elemsInTop,:)));
     maxDisp_top = max(abs(qfem_top));

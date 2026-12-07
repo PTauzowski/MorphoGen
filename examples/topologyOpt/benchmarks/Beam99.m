@@ -30,7 +30,7 @@ material.setElasticIzo(1, 0.3);
 fe.setMaterial( material );
 fe.props.h=1;
 
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 fixedEdgeSelector = Selector( @(x)( abs(x(:,1))<0.001 ) );
 loadedEdgeSelector = Selector( @(x)( (abs( x(:,1) - aspect*l) < 1.0E-4) & ( abs(x(:,2)-0)<l/15 )  ) );
 analysis.loadClosestNode([0, l ], ["ux" "uy"], [0 -1] );

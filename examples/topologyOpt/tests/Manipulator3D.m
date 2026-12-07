@@ -30,7 +30,7 @@ material.setElasticIzo(1, 0.3);
 material.setElasticIzoGrad();
 fe.setMaterial(material);
 
-analysis = LinearElasticityWeighted( fe, model.mesh, false );
+analysis = LinearElasticity( fe, model.mesh, false );
 %problem = LinearElasticity( fe, mesh );
 fixedEdgeSelector = Selector( @(x)( abs(x(:,3)) < 0.001 ) );
 loadedFaceSelector = Selector( model.loadSurfaceNodes );

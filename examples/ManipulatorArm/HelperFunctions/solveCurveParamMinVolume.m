@@ -9,7 +9,7 @@ function [pBest, vfBest, historyRows] = solveCurveParamMinVolume( ...
 %       paramBounds, p0, solverOpts)
 %
 %   Inputs
-%     analyses    - cell array of LinearElasticityWeighted, one per config
+%     analyses    - cell array of LinearElasticity, one per config
 %     modelRef    - ManipulatorModel3D reference (first config)
 %     curveOpts   - struct passed to buildCurveLinkedDensity /
 %                   evaluateLinkedDensityMetrics; VolFrac field is updated

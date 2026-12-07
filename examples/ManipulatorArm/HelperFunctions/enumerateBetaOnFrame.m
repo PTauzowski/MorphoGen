@@ -59,10 +59,10 @@ function rankSets = enumerateBetaOnFrame(arm, props, B, Pz)
         frameMesh.nodes = FN;
         frameMesh.elems = frameElems;
 
-        fa = LinearElasticityWeighted(fElem, frameMesh, false);
+        fa = LinearElasticity(fElem, frameMesh, false);
         fa.fixClosestNode([0 0 0], ["ux","uy","uz","fix","fiy","fiz"], zeros(1,6));
         fa.loadClosestNode(FN(end,:), ["ux","uy","uz","fix","fiy","fiz"], [0 0 -Pz 0 0 0]);
-        fa.solveWeighted(ones(6, 1));
+        fa.solve(ones(6, 1));
 
         % Extract internal section forces from all elements.
         [~, ff] = fElem.computeResults(FN, fa.qnodal);
@@ -159,10 +159,10 @@ function ref = runFullPipeFrame(arm, Pz, frameElems, R, r, E, nu)
     frameMesh       = Mesh();
     frameMesh.nodes = FN;
     frameMesh.elems = frameElems;
-    fa = LinearElasticityWeighted(fElem, frameMesh, false);
+    fa = LinearElasticity(fElem, frameMesh, false);
     fa.fixClosestNode([0 0 0], ["ux","uy","uz","fix","fiy","fiz"], zeros(1,6));
     fa.loadClosestNode(FN(end,:), ["ux","uy","uz","fix","fiy","fiz"], [0 0 -Pz 0 0 0]);
-    fa.solveWeighted(ones(size(frameElems,1), 1));
+    fa.solve(ones(size(frameElems,1), 1));
 
     [~, ff] = fElem.computeResults(FN, fa.qnodal);
     ref.scores  = [max(max(abs(ff([1, 7],  :)))), max(max(abs(ff([2, 8],  :)))), max(max(abs(ff([3, 9],  :)))), ...

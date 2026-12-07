@@ -69,7 +69,7 @@ end
 testName = 'TEST 2 - frame solution: tip displaces in applied-load direction';
 try
     nFE_frame = size(model.frame_mesh.elems, 1);
-    model.frame_analysis.solveWeighted(ones(nFE_frame, 1));
+    model.frame_analysis.solve(ones(nFE_frame, 1));
     q_frame = model.frame_analysis.qnodal;   % nFrameNodes x 6
     iuz = model.frame_analysis.findDOFsIndices("uz");
 

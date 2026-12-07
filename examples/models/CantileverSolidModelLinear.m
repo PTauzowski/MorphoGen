@@ -16,7 +16,7 @@ classdef CantileverSolidModelLinear < ModelLinearLoad
             material.setElasticIzoGrad();
             obj.fe.setMaterial(material)
             
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, true );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, true );
             
             obj.xp=xp;
             obj.analysis.loadClosestNode(obj.xp,["ux" "uy" "uz"], [1 0 0]);

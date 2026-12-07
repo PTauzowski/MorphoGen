@@ -53,7 +53,7 @@ classdef ManipulatorModel3D < handle
             material.setElasticIzoGrad();
             obj.fe.setMaterial(material);
 
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
            
             fixedEdgeSelector = Selector( obj.fixedSurfaceNodes );
             loadedFaceSelector = Selector( obj.loadSurfaceNodes );
@@ -73,7 +73,7 @@ classdef ManipulatorModel3D < handle
             obj.frame_mesh.elems = frame_elems;
             
             obj.frameElem=Frame3D(frame_elems,E,nu,R,r);
-            obj.frame_analysis = LinearElasticityWeighted( obj.frameElem, obj.frame_mesh, false );
+            obj.frame_analysis = LinearElasticity( obj.frameElem, obj.frame_mesh, false );
             obj.frame_analysis.fixClosestNode([0 0 0], ["ux" "uy" "uz" "fix" "fiy" "fiz"], [0 0 0 0 0 0]);
             obj.frame_analysis.loadClosestNode(obj.frame_mesh.nodes(end,:), ["ux" "uy" "uz" "fix" "fiy" "fiz"], [0 0 -Pz 0 0 0] );
 
@@ -313,7 +313,7 @@ classdef ManipulatorModel3D < handle
             if size(x,1)==1
                 x=ones(obj.analysis.getTotalElemsNumber(),1);
             end
-            obj.analysis.solveWeighted(x);
+            obj.analysis.solve(x);
             obj.analysis.computeElementResults(x);
         end
 
@@ -593,7 +593,7 @@ classdef ManipulatorModel3D < handle
 
             % ---- Solve frame model to obtain master DOFs u_m ----------------
             nFE_frame = size(obj.frame_mesh.elems, 1);
-            obj.frame_analysis.solveWeighted(ones(nFE_frame, 1));
+            obj.frame_analysis.solve(ones(nFE_frame, 1));
             q_frame = obj.frame_analysis.qnodal;   % [nFrameNodes x 6]: [ux uy uz θx θy θz]
 
             dof_tr  = obj.frame_analysis.findDOFsIndices(["ux","uy","uz"]);

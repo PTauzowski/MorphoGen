@@ -21,7 +21,7 @@ material.setElasticIzo(1, 0.3);
 material.setElasticIzoGrad();
 fe.setMaterial(material)
 
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 fixedFaceSelector = Selector( @(x)( abs( x(:,1)) < 0.001 ) );
 symmetrySelector = Selector( @(x)( abs(x(:,2) - l) < 0.001 ) );
 analysis.loadClosestNode( [2*l l 0], "uz", -1 );

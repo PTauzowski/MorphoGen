@@ -27,7 +27,7 @@ classdef ManipulatorModel3D < handle
             material.setElasticIzoGrad();
             obj.fe.setMaterial(material);
 
-            obj.analysis = LinearElasticityWeighted( obj.fe, obj.mesh, false );
+            obj.analysis = LinearElasticity( obj.fe, obj.mesh, false );
            
             fixedEdgeSelector = Selector( obj.fixedSurfaceNodes );
             loadedFaceSelector = Selector( obj.loadSurfaceNodes );
@@ -42,7 +42,7 @@ classdef ManipulatorModel3D < handle
             obj.frame_mesh.elems = frame_elems;
             
             obj.frameElem=Frame3D(frame_elems,E,0.02,0.8*E,0.0004,0.0004,0.003);
-            obj.frame_analysis = LinearElasticityWeighted( obj.frameElem, obj.frame_mesh, false );
+            obj.frame_analysis = LinearElasticity( obj.frameElem, obj.frame_mesh, false );
             obj.frame_analysis.fixClosestNode([0 0 0], ["ux" "uy" "uz" "fix" "fiy" "fiz"], [0 0 0 0 0 0]);
             obj.frame_analysis.loadClosestNode(obj.frame_mesh.nodes(end,:), ["ux" "uy" "uz" "fix" "fiy" "fiz"], [0 0 -1 0 0 0] );
 
@@ -163,7 +163,7 @@ classdef ManipulatorModel3D < handle
             if size(x,1)==1
                 x=ones(obj.analysis.getTotalElemsNumber(),1);
             end
-            obj.analysis.solveWeighted(x);
+            obj.analysis.solve(x);
             obj.analysis.computeElementResults(x);
         end
 

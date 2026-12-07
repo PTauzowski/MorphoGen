@@ -5,7 +5,7 @@ function [C, dC] = computeComplianceAndGradient(analysis, x, penal)
         numel(x), nElemsTotal);
 
     x = x(:);
-    qfem = analysis.solveWeighted(x .^ penal);
+    qfem = analysis.solve(x .^ penal);
     q = analysis.fromFEMVector(qfem(:, 1));
     P = analysis.Pfem(:, 1);
     C = P' * qfem(:, 1);

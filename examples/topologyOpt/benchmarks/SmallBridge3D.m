@@ -19,7 +19,7 @@ material.setElasticIzo(1, 0.3);
 material.setElasticIzoGrad();
 fe.setMaterial(material)
 
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 fixedEdgeSelector = Selector( @(x)( (x(:,1)==0) & (x(:,3)==0) ) );
 lengthSymmetrySelector = Selector( @(x)( abs(x(:,1) - 2*l) < 0.001 ) );
 depthSymmetrySelector = Selector( @(x)( abs(x(:,2) - l/2) < 0.001 ) );

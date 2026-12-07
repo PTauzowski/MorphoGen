@@ -64,7 +64,7 @@ function [S, maxStress] = computeStressForward( ...
     nElems = analysis.getTotalElemsNumber();
     x      = x(:);
     xPenal = x .^ penal;
-    analysis.solveWeighted(xPenal, false);
+    analysis.solve(xPenal, false);
     analysis.computeElementResults(xPenal);
 
     sigma   = elementGPHuberMisesStress(analysis, nElems);

@@ -154,7 +154,7 @@ classdef TestMultiGroupAssembly < matlab.unittest.TestCase
         end
 
         function analysis = buildWeightedAnalysis(testCase, orientation)
-            analysis = LinearElasticityWeighted(testCase.groupCell(orientation), testCase.mesh, false);
+            analysis = LinearElasticity(testCase.groupCell(orientation), testCase.mesh, false);
         end
 
         function topOpt = loadedOptimiser(testCase, groups)

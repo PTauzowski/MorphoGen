@@ -59,7 +59,7 @@ end
 function [sHM_max, u_max, uz_max] = evalOneConfig(analysis, xPenal)
     nElems = analysis.getTotalElemsNumber();
 
-    analysis.solveWeighted(xPenal, false);
+    analysis.solve(xPenal, false);
     analysis.computeElementResults(xPenal);
 
     % Max Huber-Mises stress: mean of nodal sHM over each element's nodes

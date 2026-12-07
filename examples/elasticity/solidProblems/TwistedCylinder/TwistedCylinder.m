@@ -53,7 +53,7 @@ material.setElasticIzoGrad();
 fe = SolidElasticElem(ShapeFn, mesh.elems);
 fe.setMaterial(material);
 
-analysis = LinearElasticityWeighted(fe, mesh, false);
+analysis = LinearElasticity(fe, mesh, false);
 
 %% ---- Boundary conditions ---------------------------------------------------
 zmin = min(mesh.nodes(:,3));
@@ -87,7 +87,7 @@ end
 fprintf('Torsion: Ms_target=%.4g N*m,  Ms_before_scale=%.4g N*m\n', Ms, Ms_act);
 
 %% ---- Solve linear elasticity -----------------------------------------------
-analysis.solveWeighted(ones(nElems, 1));
+analysis.solve(ones(nElems, 1));
 fprintf('Solved.  Max |u| = %.4e m\n', max(abs(analysis.qnodal(:))));
 
 % Analytical twist angle for verification: phi = Ms * h / (G * J)

@@ -33,7 +33,7 @@ function  [analysisSecondOrder,  analysisWithBuckling, const_elems ] = FullArmTo
     material.setElasticIzoGrad();
     fe.setMaterial(material);
     
-    analysis = LinearElasticityWeighted( fe, mesh, false );
+    analysis = LinearElasticity( fe, mesh, false );
     %problem = LinearElasticity( fe, mesh );
     % fixedEdgeSelector = Selector( @(x)( abs(x(:,3)) < 0.001 ) );
     % loadedFaceSelector = Selector( @(x)( abs(x(:,3)- Length) < 0.001 ) );

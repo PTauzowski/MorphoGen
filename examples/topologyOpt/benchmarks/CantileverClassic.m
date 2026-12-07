@@ -41,7 +41,7 @@ material.setElasticIzo(1, 0.3);
 fe.setMaterial( material );
 
 % Creating linear elastic finite element analysis object with weighted matrix feature, weighted by element density.
-analysis = LinearElasticityWeighted( fe, mesh, true );
+analysis = LinearElasticity( fe, mesh, true );
 %analysis = SecondOrderElasticityWeighted(fe, mesh, true);
 
 % Creating node selector object to select fixed edge (left)
