@@ -58,10 +58,11 @@ classdef Frame2D < FiniteElement
               ndofs = size( obj.eDofs,2);
               dim = nnodes * ndofs;
               K  = zeros( dim , dim, nelems );
-              Kl = obj.computeLocalStifnessMatrix(nodes,varargin);
+              Kl = obj.computeLocalStifnessMatrix(nodes);
+              x  = obj.elementScale(nelems, varargin{:});
               L  = obj.computeTransformationMatrix(nodes);              
               for k=1:nelems
-                 K(:,:,k) = L(:,:,k)' * Kl(:,:,k) * L(:,:,k);
+                 K(:,:,k) = x(k) * L(:,:,k)' * Kl(:,:,k) * L(:,:,k);
               end
               K=K(:);
         end

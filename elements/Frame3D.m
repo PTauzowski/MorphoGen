@@ -82,7 +82,8 @@ classdef Frame3D < FiniteElement
 
 
         function K = computeStifnessMatrix(obj, nodes, varargin)
-              Kl = obj.computeLocalStifnessMatrix(nodes,varargin);
+              x  = obj.elementScale(size(obj.elems,1), varargin{:});
+              Kl = obj.computeLocalStifnessMatrix(nodes) .* reshape(x, 1, 1, []);
               L = obj.computeTransformationMatrixAnsys(nodes);
               K = pagemtimes(pagemtimes(L, 'transpose', Kl, 'none'), L);
               K = obj.flattenElementMatrices(K);
@@ -362,12 +363,13 @@ classdef Frame3D < FiniteElement
         function plotWired (obj)
         end
 
-        function [Fel, Feg] = computeResults(obj,nodes,qnodal) 
+        function [Fel, Feg] = computeResults(obj,nodes,qnodal,varargin)
             L = obj.computeTransformationMatrixAnsys(nodes);
             %L  = obj.computeTransformationMatrixAnsys2(nodes,'gamma_deg',obj.betas);
             %L  = obj.computeTransformationMatrixRotated(nodes,'gamma_deg',obj.betas);
             %L  = obj.computeTransformationMatrix(nodes); 
-            Ke = obj.computeLocalStifnessMatrix(nodes);
+            x  = obj.elementScale(size(obj.elems,1), varargin{:});
+            Ke = obj.computeLocalStifnessMatrix(nodes) .* reshape(x, 1, 1, []);
             Fel = zeros(12,size(L,3));
             Feg = zeros(12,size(L,3));
             nnodes=2;

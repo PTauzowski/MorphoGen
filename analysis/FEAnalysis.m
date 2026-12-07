@@ -116,7 +116,7 @@ classdef (Abstract) FEAnalysis < handle
             parts = cell(numel(obj.felems), 1);
             ei = obj.getElemIndices();
             if numel(x) == 1
-                x = ones(obj.getTotalElemsNumber(), 1);
+                x = x * ones(obj.getTotalElemsNumber(), 1);
             end
             for k = 1:numel(obj.felems)
                 if ismethod(obj.felems{k}, fname)
