@@ -32,6 +32,7 @@ analysis.fixClosestNode([ x0+a y0-a],"uy", 0 );
 analysis.printProblemInfo();
 
 analysis.solve();
+analysis.computeElementResults();
 figure
 fe.plotWired(mesh.nodes,analysis.qnodal,0.1);
 analysis.plotMaps(["uy" "ux" "sxx" "syy" "s1" "s2" "sxy" "sHM"],0.1);
