@@ -436,17 +436,12 @@ classdef (Abstract) StressIntensityTopologyOptimization < TopologyOptimization
 
         function Ke0_vec_list = buildElementKeVecList(obj, changedLocal)
             fe = obj.FEAnalysis.felems{1};
-            Ke0 = fe.computeStifnessMatrix(obj.FEAnalysis.mesh.nodes, changedLocal(:));
-            if ndims(Ke0) == 2
-                Ke0 = reshape(Ke0, size(Ke0,1), size(Ke0,2), 1);
-            end
-            Ke0_vec_list = reshape(permute(Ke0, [3, 1, 2]), numel(changedLocal), []);
-            if size(Ke0, 1) ~= size(Ke0, 2)
-                error('Woodbury reanalysis expects square local element stiffness matrices.');
-            end
-            if size(Ke0_vec_list, 2) ~= size(Ke0, 1)^2
-                error('Woodbury reanalysis expects baseline element matrices reshaped to ndLocal^2 entries.');
-            end
+            % The second argument of computeStifnessMatrix is a density, not an
+            % element index (D6), and the result is flattened element by element.
+            ndLocal = size(fe.elems, 2) * size(fe.eDofs, 2);
+            Ke0 = reshape(fe.computeStifnessMatrix(obj.FEAnalysis.mesh.nodes), ...
+                ndLocal^2, size(fe.elems, 1));
+            Ke0_vec_list = Ke0(:, changedLocal)';
         end
 
         function [changedUsed, changedLocal] = mapChangedToLocalElements(obj, changedGlobal)
