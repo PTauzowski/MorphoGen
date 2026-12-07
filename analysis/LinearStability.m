@@ -21,11 +21,11 @@ classdef LinearStability < FEAnalysis
            end
            obj.freedofs=solver.freedofs;
            obj.fixeddofs=solver.supdofs;
-           K = obj.assemblyGlobalMatrix('computeStifnessMatrix',1,false);
+           K = obj.globalMatrixAggregationWeighted('computeStifnessMatrix', 1);
            obj.qfem = solver.solve(K, obj.Pfem );
            obj.qnodal = obj.fromFEMVector( obj.qfem );
            obj.computeElementResults(1);
-           Kg = obj.assemblyGlobalMatrix('computeGeometricStifnessMatrix',1,false);
+           Kg = obj.globalMatrixAggregationWeighted('computeGeometricStifnessMatrix', 1);
            [obj.qforms, obj.lambdas]=solver.solveEigenproblem(K,Kg,num_eigenvalues);
        end
 

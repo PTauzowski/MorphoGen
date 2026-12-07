@@ -37,8 +37,8 @@ classdef LinearNaturalVibration < FEAnalysis
            end
            obj.freedofs=solver.freedofs;
            obj.fixeddofs=solver.supdofs;
-           vK = obj.assemblyGlobalMatrix('computeStifnessMatrix',x,false);
-           vM = obj.assemblyGlobalMatrix('computeMassMatrix',x,false);
+           vK = obj.globalMatrixAggregationWeighted('computeStifnessMatrix', x);
+           vM = obj.globalMatrixAggregationWeighted('computeMassMatrix', x);
            vM = obj.addMassLumped(vM,I,J);
 
            [obj.qforms, lambdas]=solver.solveEigenproblem(vK,vM,num_eigenvalues);

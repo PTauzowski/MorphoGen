@@ -19,11 +19,11 @@ classdef SecondOrderElasticityWeighted < FEAnalysis
            else
                solver = LinearEquationsSystemTr2D(I, J, obj.toFEMVector(obj.supports),obj.rotations);
            end
-           K = obj.assemblyGlobalMatrix('computeStifnessMatrix',x,obj.isConst);
+           K = obj.globalMatrixAggregationWeighted(obj.stiffnessFunctionName(obj.isConst), x);
            obj.qfem = solver.solve(K, obj.Pfem);
            obj.qnodal = obj.fromFEMVector( obj.qfem );
            obj.computeElementResults(x);
-           Kg = obj.assemblyGlobalMatrix('computeGeometricStifnessMatrix',x,obj.isConst);
+           Kg = obj.globalMatrixAggregationWeighted('computeGeometricStifnessMatrix', x);
            [eigenvectors, lambdas] = solver.solveEigenproblem(K,Kg,10);
            obj.lambda=lambdas(1);
            obj.qfem=0*obj.Pfem;

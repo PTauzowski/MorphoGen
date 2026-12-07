@@ -23,15 +23,15 @@ classdef SecondOrderDynamicElasticityWeighted < FEAnalysis
                solver = LinearEquationsSystemTr2D(I, J, obj.toFEMVector(obj.supports),obj.rotations);
            end
            if obj.isConst
-               K = obj.assemblyGlobalMatrix('computeStifnessMatrixConst',x,false);
+               K = obj.globalMatrixAggregationWeighted('computeStifnessMatrixConst', x);
            else
-               K = obj.assemblyGlobalMatrix('computeStifnessMatrix',x,false);
+               K = obj.globalMatrixAggregationWeighted('computeStifnessMatrix', x);
            end
            obj.qfem = solver.solve(K, obj.Pfem);
            obj.qnodal = obj.fromFEMVector( obj.qfem );
            obj.computeElementResults(x);
-           Kg = obj.assemblyGlobalMatrix('computeGeometricStifnessMatrix',x,false);
-           M  = obj.assemblyGlobalMatrix('computeMassMatrix',x,false);
+           Kg = obj.globalMatrixAggregationWeighted('computeGeometricStifnessMatrix', x);
+           M  = obj.globalMatrixAggregationWeighted('computeMassMatrix', x);
            [eigenvectors, lambdas] = solver.solveEigenproblem(K,Kg,10);
            [mode, omegas1] = solver.solveEigenproblem(K,M,10);
            omegas = sqrt(omegas1);

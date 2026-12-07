@@ -6,6 +6,18 @@ classdef (Abstract) FEAnalysis < handle
         matrixIndexCache;
     end
   
+    methods (Static)
+        function fname = stiffnessFunctionName(isConst)
+            % Meshes of identical elements can compute one stiffness matrix and
+            % scale it. No other element matrix has such a variant.
+            if isConst
+                fname = 'computeStifnessMatrixConst';
+            else
+                fname = 'computeStifnessMatrix';
+            end
+        end
+    end
+
     methods
         function obj = FEAnalysis(felems, mesh)
             if iscell(felems)
@@ -88,24 +100,6 @@ classdef (Abstract) FEAnalysis < handle
         end
         function F = fromFEMVector( obj, Fe )
             F=reshape(Fe,size(obj.ndofs,2),size(Fe,1)/size(obj.ndofs,2))';
-        end
-        function K = assemblyGlobalMatrix(obj, fname, x, is_const)
-            % DEPRECATED transitional wrapper -- D1, removed in Phase 6.
-            %
-            % Vibrations' eight call sites keep working across the D6 API
-            % change. The delegation is not a straight rename: this branch
-            % multiplied the density in the assembler and guarded it on
-            % numel(x)==ne, which silently skips the weighting whenever x is
-            % the global density vector and ne is one group's element count.
-            % globalMatrixAggregationWeighted slices x(ei{k}) per group
-            % instead, which is correct by construction for several groups.
-            %
-            % Only the stiffness has a one-element variant for uniform meshes.
-            % Mass and geometric matrices go through the general routine.
-            if is_const && strcmp(fname, 'computeStifnessMatrix')
-                fname = 'computeStifnessMatrixConst';
-            end
-            K = obj.globalMatrixAggregationWeighted(fname, x);
         end
         function K = globalMatrixAggregation(obj, fname)
             parts = cell(numel(obj.felems), 1);

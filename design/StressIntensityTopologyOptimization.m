@@ -320,7 +320,7 @@ classdef (Abstract) StressIntensityTopologyOptimization < TopologyOptimization
             if ~obj.woodburyState.initialized
                 [I, J, ~] = obj.FEAnalysis.globalMatrixIndices();
                 solver = LinearEquationsSystem(I, J, obj.FEAnalysis.toFEMVector(obj.FEAnalysis.supports));
-                Kbase = obj.FEAnalysis.assemblyGlobalMatrix('computeStifnessMatrix', wCurr, obj.is_const);
+                Kbase = obj.FEAnalysis.globalMatrixAggregationWeighted(obj.FEAnalysis.stiffnessFunctionName(obj.is_const), wCurr);
                 decBase = solver.setBaseMatrix(Kbase);
 
                 obj.woodburyState.initialized = true;
@@ -364,7 +364,7 @@ classdef (Abstract) StressIntensityTopologyOptimization < TopologyOptimization
                 infoOut = info;
                 infoOut.method = 'woodbury';
             else
-                Kcurr = obj.FEAnalysis.assemblyGlobalMatrix('computeStifnessMatrix', wCurr, obj.is_const);
+                Kcurr = obj.FEAnalysis.globalMatrixAggregationWeighted(obj.FEAnalysis.stiffnessFunctionName(obj.is_const), wCurr);
                 if strcmpi(obj.woodburyFallbackMode, 'pcg')
                     [qfem, logInfo] = state.solver.solveWoodburyWithFallback( ...
                         state.decBase, Kcurr, Pcurr, U, C, info, ...

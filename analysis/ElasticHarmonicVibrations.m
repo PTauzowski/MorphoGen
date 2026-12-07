@@ -30,8 +30,8 @@ classdef ElasticHarmonicVibrations < FEAnalysis
         end
 
        function [K, M] = computeMatrices(obj,x)
-           K  = obj.createSparseMatrix( obj.assemblyGlobalMatrix('computeStifnessMatrix', x, obj.isMeshConst) );
-           M  = obj.createSparseMatrix( obj.assemblyGlobalMatrix('computeMassMatrix', x, obj.isMeshConst) );
+           K  = obj.createSparseMatrix( obj.globalMatrixAggregationWeighted(obj.stiffnessFunctionName(obj.isMeshConst), x) );
+           M  = obj.createSparseMatrix( obj.globalMatrixAggregationWeighted('computeMassMatrix', x) );
        end
 
        function vM = addMassLumped(obj, vM, I, J)
@@ -53,8 +53,8 @@ classdef ElasticHarmonicVibrations < FEAnalysis
            else
                solver = LinearEquationsSystemTr2D(I, J, obj.toFEMVector(obj.supports),obj.rotations);
            end
-           vK  = obj.assemblyGlobalMatrix('computeStifnessMatrix', x, obj.isMeshConst);
-           vM  = obj.assemblyGlobalMatrix('computeMassMatrix', x, obj.isMeshConst);
+           vK  = obj.globalMatrixAggregationWeighted(obj.stiffnessFunctionName(obj.isMeshConst), x);
+           vM  = obj.globalMatrixAggregationWeighted('computeMassMatrix', x);
            vM = obj.addMassLumped(vM,I,J);
            obj.freedofs=solver.freedofs;
 
@@ -109,7 +109,7 @@ classdef ElasticHarmonicVibrations < FEAnalysis
            else
                solver = LinearEquationsSystemTr2D(I, J, obj.toFEMVector(obj.supports),obj.rotations);
            end
-           vM  = obj.assemblyGlobalMatrix('computeMassMatrix', x, obj.isMeshConst);
+           vM  = obj.globalMatrixAggregationWeighted('computeMassMatrix', x);
            M = solver.createSparseMatrix(vM);
            Pfem=0*obj.Pfem;
            Pfem(solver.freedofs) = obj.lambdas(obj.mode,1)*M*obj.modes(solver.freedofs,obj.mode,1);
@@ -129,8 +129,8 @@ classdef ElasticHarmonicVibrations < FEAnalysis
            else
                solver = LinearEquationsSystemTr2D(I, J, obj.toFEMVector(obj.supports),obj.rotations);
            end
-           K  =  obj.assemblyGlobalMatrix('computeStifnessMatrix', 1, obj.isMeshConst);
-           M  =  obj.assemblyGlobalMatrix('computeMassMatrix', 1, obj.isMeshConst);
+           K  =  obj.globalMatrixAggregationWeighted(obj.stiffnessFunctionName(obj.isMeshConst), 1);
+           M  =  obj.globalMatrixAggregationWeighted('computeMassMatrix', 1);
            [~, lambdas] = solver.solveEigenproblem(K,M,10);
            lambdas = diag(lambdas(1:5,1:5));
 

@@ -100,11 +100,7 @@ classdef LinearElasticity < FEAnalysis
         end
 
         function fname = weightedStiffnessFunction(obj)
-            if obj.isConst
-                fname = 'computeStifnessMatrixConst';
-            else
-                fname = 'computeStifnessMatrix';
-            end
+            fname = obj.stiffnessFunctionName(obj.isConst);
         end
 
         function tf = hasCachedWeightedStiffness(obj, x, fname)
