@@ -42,7 +42,8 @@ analysis.plotCurrentLoad();
 analysis.plotSupport();
 analysis.plotSelectedNodes( connectionSelector );
 
-q = analysis.solve();
+analysis.solve();
+analysis.computeElementResults();
 
 analysis.plotMaps(["uy" "ux" "sxx" "sxy" "syy" "sHM"],0.03);
 fe1.plotWired(mesh.nodes,analysis.qnodal,0.05);

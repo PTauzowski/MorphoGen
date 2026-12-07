@@ -27,7 +27,10 @@ analysis.plotSupport();
 
 analysis.printProblemInfo();
 
-q = analysis.solve();
+analysis.initializeResults();
+analysis.solve();
+analysis.computeElementResults();
+q = analysis.qnodal;
 
 analysis.plotMaps(["uy" "ux" "exx" "sxx" "syy" "sxy" "sHM"],0.1);
 fe.plotWired(mesh.nodes,q,0.1);

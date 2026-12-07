@@ -41,7 +41,9 @@ analysis.plotSupport();
 
 analysis.printProblemInfo();
 
-q = analysis.solve();
+analysis.solve();
+analysis.computeElementResults();
+q = analysis.qnodal;
 figure
 fe.plotWired(mesh.nodes,q,0.1);
 analysis.plotMaps(["uy" "ux" "sxx" "syy" "s1" "s2" "sxy" "sHM"],0.1);
