@@ -612,7 +612,7 @@ numerical values match main's references.
 > | Loops over `size(felems,2)` after `felems` became a column | The optimisers ignored every element group but the first |
 > | Woodbury reanalysis passed element indices where D6 expects densities | Every step fell back to a direct solve |
 >
-> Open: D10 and D11 in [integration-rules.md](integration-rules.md). `Selector` still accepts both
+> D10 and D11 in [integration-rules.md](integration-rules.md) were settled the same day. `Selector` still accepts both
 > calling conventions, and its predicate call sites are not migrated.
 
 > **Article material is excluded entirely** — see decision **D4** in

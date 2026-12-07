@@ -798,31 +798,33 @@ mixed frame/solid model" names the wrong thing. The path that needs exercising i
 
 ---
 
-### D10 — What `solve` takes and returns *(open)*
+### D10 — What `solve` takes and returns *(2026-12-07)*
 
-Raised in `questions.txt` on 2026-09-14 and not decided. The current behaviour:
+- `LinearElasticity.solve(x)` returns the global column vector `qfem`. The per-node matrix stays
+  available as `analysis.qnodal`.
+- `solve` does not compute element results. Callers that need stresses call
+  `computeElementResults(x)`, so the optimisers do not pay for recovery they do not use.
+- A scalar weight `c` means `c` for every element. It used to be replaced by 1.
+- Every element type applies the weight, frames included.
 
-- `solve(x)` returns the global column vector `qfem`. Element results are computed separately.
-- A scalar weight other than 1 is treated as 1 by `globalMatrixAggregationWeighted`.
-- `Frame2D` and `Frame3D` accept a weight and ignore it.
+Callers that omit `x` still get the unweighted solve.
 
-### D11 — Element reduction in the "max" multi-load optimiser *(open)*
+### D11 — The "max" multi-load optimiser averages nodal stress *(2026-12-07)*
 
-`StressIntensityMultiMaxTopologyOptimization` reduces nodal stress to one value per element with
-`min` on `paper/vibrations` (since `3e7621f`, 2025-12-18; `mean` before that) and with `mean` on
-`paper/cas-arm`. D3 took CAS_Arm's class, so the merged code uses `mean` for both studies.
+**Adopted:** `mean` over the nodes of an element, for both studies.
 
-Measured on a clamped 90 × 15 beam with modes 1 and 2, volume fraction 0.5, comparing the merged
-code with `paper/vibrations`:
+`StressIntensityMultiMaxTopologyOptimization` used `min` on `paper/vibrations` and `mean` on
+`paper/cas-arm`. The `min` came in as a one-word change in `3e7621f` (2025-12-18, "Shape function
+names"). Before it the class used `mean`, as the "sum" variant and the base class always have.
 
-| `alphas(2)` | "max": elements that differ | "sum": elements that differ |
-|---|---:|---:|
-| 0.25 | 27.9 % | 0 |
-| 0.50 | 9.2 % | 0 |
-| 0.75 | 1.0 % | 0 |
+No published result found depends on `min`. The Applied Sciences paper on frequency maximization
+(2026) uses SIMP compliance minimization with its own solvers and combines two modes as a weighted
+sum of compliances. It has no stress criterion and no envelope.
 
-The "sum" variant reproduces the paper branch to rounding. The "max" variant does not, so the
-vibration study's envelope topologies cannot be regenerated from `develop` until this is decided.
+**Consequence.** Envelope topologies computed on `paper/vibrations` differ from `develop`. On a
+clamped 90 × 15 beam with modes 1 and 2, 27.9 %, 9.2 % and 1.0 % of the elements differ for
+`alphas(2)` = 0.25, 0.50 and 0.75. The "sum" variant is identical. Use the tag to regenerate the
+old envelope results.
 
 ---
 
