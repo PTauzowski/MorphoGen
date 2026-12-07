@@ -598,6 +598,23 @@ numerical values match main's references.
 
 **Gate:** no references to removed APIs; main's unique examples preserved; single active line.
 
+> **Status 2026-12-07.** `main` was fast-forwarded on 2026-12-03, after its orphans were ported
+> and passing. The D1 wrappers `LinearElasticityWeighted` and `assemblyGlobalMatrix` are now gone
+> and their callers migrated, the junk is untracked, and the D4 article material, which the
+> Phase 4 merge had brought back, is dropped and ignored.
+>
+> Removing the wrappers exposed four errors, each fixed in its own commit with a test:
+>
+> | Error | Effect |
+> |---|---|
+> | `assemblyGlobalMatrix` returned the stiffness for every matrix when `is_const` was set | `ElasticHarmonicVibrations` with `isMeshConst = true` gave an eigenvalue of 1 for every mode |
+> | The merged multi-load optimiser assumed CAS_Arm's analyses | The vibration study's `alphas` sweep stopped on its first iteration |
+> | Loops over `size(felems,2)` after `felems` became a column | The optimisers ignored every element group but the first |
+> | Woodbury reanalysis passed element indices where D6 expects densities | Every step fell back to a direct solve |
+>
+> Open: D10 and D11 in [integration-rules.md](integration-rules.md). `Selector` still accepts both
+> calling conventions, and its predicate call sites are not migrated.
+
 > **Article material is excluded entirely** — see decision **D4** in
 > [integration-rules.md](integration-rules.md). The `ai/` prompt system (27 files on Vibrations,
 > 3 on CAS_Arm) now lives in its own repository, and the `.tex` method paper on CAS_Arm is

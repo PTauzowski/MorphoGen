@@ -798,6 +798,34 @@ mixed frame/solid model" names the wrong thing. The path that needs exercising i
 
 ---
 
+### D10 — What `solve` takes and returns *(open)*
+
+Raised in `questions.txt` on 2026-09-14 and not decided. The current behaviour:
+
+- `solve(x)` returns the global column vector `qfem`. Element results are computed separately.
+- A scalar weight other than 1 is treated as 1 by `globalMatrixAggregationWeighted`.
+- `Frame2D` and `Frame3D` accept a weight and ignore it.
+
+### D11 — Element reduction in the "max" multi-load optimiser *(open)*
+
+`StressIntensityMultiMaxTopologyOptimization` reduces nodal stress to one value per element with
+`min` on `paper/vibrations` (since `3e7621f`, 2025-12-18; `mean` before that) and with `mean` on
+`paper/cas-arm`. D3 took CAS_Arm's class, so the merged code uses `mean` for both studies.
+
+Measured on a clamped 90 × 15 beam with modes 1 and 2, volume fraction 0.5, comparing the merged
+code with `paper/vibrations`:
+
+| `alphas(2)` | "max": elements that differ | "sum": elements that differ |
+|---|---:|---:|
+| 0.25 | 27.9 % | 0 |
+| 0.50 | 9.2 % | 0 |
+| 0.75 | 1.0 % | 0 |
+
+The "sum" variant reproduces the paper branch to rounding. The "max" variant does not, so the
+vibration study's envelope topologies cannot be regenerated from `develop` until this is decided.
+
+---
+
 ## When the rules do not answer
 
 For anything the rules do not cover: the default is **no**. The merge is finished when the
