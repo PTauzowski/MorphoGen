@@ -99,7 +99,10 @@ classdef (Abstract) FEAnalysis < handle
             % the global density vector and ne is one group's element count.
             % globalMatrixAggregationWeighted slices x(ei{k}) per group
             % instead, which is correct by construction for several groups.
-            if is_const
+            %
+            % Only the stiffness has a one-element variant for uniform meshes.
+            % Mass and geometric matrices go through the general routine.
+            if is_const && strcmp(fname, 'computeStifnessMatrix')
                 fname = 'computeStifnessMatrixConst';
             end
             K = obj.globalMatrixAggregationWeighted(fname, x);

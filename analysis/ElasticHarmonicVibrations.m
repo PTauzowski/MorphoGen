@@ -129,8 +129,8 @@ classdef ElasticHarmonicVibrations < FEAnalysis
            else
                solver = LinearEquationsSystemTr2D(I, J, obj.toFEMVector(obj.supports),obj.rotations);
            end
-           K  =  obj.assemblyGlobalMatrix('computeStifnessMatrix', 1, obj.isConst);
-           M  =  obj.assemblyGlobalMatrix('computeMassMatrix', 1, obj.isConst);
+           K  =  obj.assemblyGlobalMatrix('computeStifnessMatrix', 1, obj.isMeshConst);
+           M  =  obj.assemblyGlobalMatrix('computeMassMatrix', 1, obj.isMeshConst);
            [~, lambdas] = solver.solveEigenproblem(K,M,10);
            lambdas = diag(lambdas(1:5,1:5));
 
