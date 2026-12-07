@@ -62,13 +62,17 @@ classdef StressIntensityMultiTopologyOptimization < StressIntensityTopologyOptim
         function printIterationInfo(obj)
             fprintf('%5i ', obj.iteration);
             fprintf('Vrel=%2.1f ', round(sum(obj.x) / obj.V0 * 1000) / 10);
-            fprintf('lambda=%5.3g ', obj.FEAnalysis.lambda);
-            fprintf('\n');
-            obj.plLambda = [obj.plLambda abs(obj.FEAnalysis.lambda)];
             obj.plVol = [obj.plVol round(sum(obj.x) / obj.V0 * 1000) / 10];
-            if abs(obj.FEAnalysis.lambda) >= 1
-                obj.lastStableFrame = obj.iteration;
+            % Only the second-order (buckling) analyses have a critical load
+            % factor. The harmonic load cases of the vibration study do not.
+            if isprop(obj.FEAnalysis, 'lambda')
+                fprintf('lambda=%5.3g ', obj.FEAnalysis.lambda);
+                obj.plLambda = [obj.plLambda abs(obj.FEAnalysis.lambda)];
+                if abs(obj.FEAnalysis.lambda) >= 1
+                    obj.lastStableFrame = obj.iteration;
+                end
             end
+            fprintf('\n');
         end
 
         function ais = computeAverageIntensities(obj)
@@ -128,7 +132,7 @@ classdef StressIntensityMultiTopologyOptimization < StressIntensityTopologyOptim
     methods (Static)
         function [sais_k, maxstress_k, maxdisplacement_k, qnodal_k] = ...
                 computeConfigStressIntensity(analysis, elem_inds, xPenal, nElems)
-            qfem = analysis.solveWeighted(xPenal);
+            qfem = analysis.solve(xPenal);
             qnodal_k = analysis.fromFEMVector(qfem(:, 1));
             analysis.computeElementResults(xPenal);
 
@@ -143,7 +147,7 @@ classdef StressIntensityMultiTopologyOptimization < StressIntensityTopologyOptim
             end
 
             maxstress_k = max(sais_k);
-            displacementDofs = analysis.findDOFsIndices(["ux", "uy", "uz"]);
+            displacementDofs = ismember(analysis.ndofs, ["ux", "uy", "uz"]);
             maxdisplacement_k = max(vecnorm(qnodal_k(:, displacementDofs), 2, 2));
         end
     end
