@@ -221,7 +221,8 @@ classdef ManipulatorModel3D < handle
             end
         
             tNodes = (obj.mesh.nodes - repmat(obj.xEnd, size(obj.mesh.nodes,1), 1)) * prevRot' * rotCut;
-            obj.loadSurfaceNodes = abs(tNodes(:,3)) < 1.0E-4;
+            % Other modules can touch the plane of the tip section: keep the tip only.
+            obj.loadSurfaceNodes = abs(tNodes(:,3)) < 1.0E-4 & vecnorm(tNodes, 2, 2) < 1.01*R;
             obj.frameNodes = xEnds;
             nCopies = size(obj.elems, 1) / obj.halfSegmentNelems;
             obj.const_elems = obj.fullArmPhysicalRingIds(round(nCopies), sliceElems);
