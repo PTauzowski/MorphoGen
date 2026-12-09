@@ -121,8 +121,8 @@ classdef Mesh < handle
             
         end
         function el2 = connect( obj, sel, newNodes, newElems )
-            % --- quantization helper (stable) ---
-            q = @(X) floor(X ./ obj.tolerance );
+            % --- quantization helper (round: see weldTransformedNodes) ---
+            q = @(X) round(X ./ obj.tolerance );
         
             % --- deduplicate new nodes internally ---
             [~, si1, si2] = unique( q(newNodes), 'rows', 'stable' );
@@ -859,9 +859,11 @@ classdef Mesh < handle
             if nargin < 5, elems = obj.elems; else, elems = reshape(si2(oldelems), size(oldelems)); end
         end
         function si2 = weldTransformedNodes( obj, newNodes )
-            % Replace obj.nodes by newNodes with coincident nodes welded (the
-            % Phase 4 quantisation), renumber obj.elems; returns old->new map.
-            q = @(X) floor(X ./ obj.tolerance );
+            % Replace obj.nodes by newNodes with coincident nodes welded,
+            % renumber obj.elems; returns old->new map. round, not floor: a
+            % closed seam gives 0 and -1e-17 for the same point, which floor
+            % puts in different bins, leaving the seam open.
+            q = @(X) round(X ./ obj.tolerance );
             [~, si1, si2] = unique( q(newNodes), 'rows', 'stable' );
             obj.nodes = newNodes( si1, : );
             if ~isempty(obj.elems)
