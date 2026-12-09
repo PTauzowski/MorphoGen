@@ -57,7 +57,9 @@ classdef ManipulatorModel3D < handle
            
             fixedEdgeSelector = Selector( obj.fixedSurfaceNodes );
             loadedFaceSelector = Selector( obj.loadSurfaceNodes );
-            A = pi*(R^2 - r^2);
+            % The oblique cuts are circles of radius R, so the loaded section,
+            % normal to the tube axis, is an ellipse: R*cos(alpha) by R.
+            A = pi*(R^2 - r^2)*cos(alpha);
             
             % Keep the direct solid reference load aligned with the frame
             % tip load so coupled-vs-solid comparisons use the same forcing.
